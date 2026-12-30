@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C Compiler - Mini Project</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 24px;
+      background: #101827;
+      color: #e5e7eb;
+      font-family: Arial, sans-serif;
+    }
+
+    .app {
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 25px;
+    }
+
+    .tag {
+      color: #a5b4fc;
+      font-size: 14px;
+    }
+
+    .editor-card,
+    .panel {
+      overflow: hidden;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      background: #172235;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      background: #1e293b;
+    }
+
+    .filename {
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 6px;
+      padding: 9px 16px;
+      color: white;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .run-button {
+      background: #16a34a;
+    }
+
+    .run-button:hover {
+      background: #15803d;
+    }
+
+    .clear-button {
+      margin-left: 8px;
+      background: #475569;
+    }
+
+    textarea {
+      display: block;
+      width: 100%;
+      min-height: 330px;
+      resize: vertical;
+      border: 0;
+      outline: none;
+      padding: 18px;
+      background: #0b1220;
+      color: #d1fae5;
+      font: 15px/1.6 Consolas, monospace;
+      tab-size: 4;
+    }
+
+    .panels {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .panel h2 {
+      padding: 12px 14px;
+      border-bottom: 1px solid #334155;
+      font-size: 15px;
+    }
+
+    .panel textarea {
+      min-height: 120px;
+      background: #0b1220;
+    }
+
+    #output {
+      padding: 14px;
+      min-height: 120px;
+      color: #86efac;
+      font: 14px/1.6 Consolas, monospace;
+      white-space: pre-wrap;
+    }
+
+    footer {
+      margin-top: 18px;
+      color: #94a3b8;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    @media (max-width: 700px) {
+      body {
+        padding: 14px;
+      }
+
+      header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .panels {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="app">
+    <header>
+      <h1>💻 C Compiler</h1>
+      <span class="tag">Web Development</span>
+    </header>
+
+    <section class="editor-card">
+      <div class="toolbar">
+        <span class="filename">main.c</span>
+        <div>
+          <button class="run-button" onclick="runDemo()">▶ Run</button>
+          <button class="clear-button" onclick="clearEditor()">Clear</button>
+        </div>
+      </div>
+
+      <textarea id="code" spellcheck="false">#include &lt;stdio.h&gt;
+
+int main() {
+    printf("Hello, World!");
+    return 0;
+}</textarea>
+    </section>
+
+    <section class="panels">
+      <div class="panel">
+        <h2>Input</h2>
+        <textarea id="input" placeholder="enter program input here"></textarea>
+      </div>
+
+      <div class="panel">
+        <h2>Output</h2>
+        <div id="output">Output will be shown here</div>
+      </div>
+    </section>
+
+    <footer>
+      Note: Good luck for your programming
+    </footer>
+  </main>
+
+  <script>
+    function runDemo() {
+      const code = document.getElementById("code").value;
+      const output = document.getElementById("output");
+
+      if (code.trim() === "") {
+        output.textContent = "Error: please enter valid code .";
+        return;
+      }
+
+      // Demo only: yeh C program ko compile ya execute nahi karta.
+      const printMatch = code.match(/printf\s*\(\s*"([^"]*)"/);
+
+      if (printMatch) {
+        output.textContent = printMatch[1]
+          .replace(/\\n/g, "\n")
+          .replace(/\\t/g, "\t");
+      } else {
+        output.textContent =
+          "Demo mode: printf statement missing.\n please Enter printf statement.";
+      }
+    }
+
+    function clearEditor() {
+      document.getElementById("code").value = "";
+      document.getElementById("input").value = "";
+      document.getElementById("output").textContent = "Output yahan dikhega.";
+    }
+  </script>
+</body>
+</html>
